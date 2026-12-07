@@ -289,7 +289,7 @@ button{cursor:pointer}
 .idx li{display:flex;gap:8px;align-items:center;min-height:36px;line-height:32px;border-bottom:1px solid var(--rule)}
 .mini{display:inline-block;width:22px;height:22px;flex:none;vertical-align:middle}.mini svg{width:100%;height:100%}
 .page h2.qt{font-size:30px;line-height:1.15;margin:0 0 12px}
-.ans{padding-top:2px}
+.ans{padding-top:2px;padding-bottom:40px}
 .num{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;color:#fff;font:800 12px/1 Manrope,sans-serif}
 .namesw{margin:-6px 0 8px}.lnk{background:none;border:0;padding:0;min-height:36px;color:var(--cover);font-weight:700;font-size:13px;text-decoration:underline}
 .qidx{list-style:none;margin:0;padding:0}.qidx button{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:8px 0;min-height:44px}
@@ -339,7 +339,7 @@ details.codebox summary{cursor:pointer;font-weight:700;color:var(--cover);list-s
 <style>
 .qa{margin:0 0 6px;position:relative}
 .who{position:relative}
-.qa>.dk,.who>.dk{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:2;pointer-events:none}.dk svg{width:100%;height:100%}
+.qa>.dk,.who>.dk{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;z-index:2;pointer-events:none}.dk svg{width:100%;height:100%}
 .decorando .dk{pointer-events:auto;cursor:pointer;outline:2px dashed #ff6fa866;border-radius:50%}
 .codebox{margin-top:16px;padding:10px 12px;border:2px dashed var(--rule);border-radius:12px;background:var(--paper)}.codebox code{display:block;cursor:pointer;user-select:all;-webkit-user-select:all;font-size:13px;overflow-wrap:anywhere;background:var(--desk);border-radius:8px;padding:8px;margin:4px 0 8px}.covercode input{font-family:Manrope,sans-serif!important;font-size:16px!important;border:2px solid var(--rule)!important;border-radius:8px;padding:6px 8px!important;height:44px!important;margin:4px 0 8px}
 .q{font-size:13px;font-weight:600;color:var(--soft);line-height:32px;display:block}
@@ -366,7 +366,7 @@ details.codebox summary{cursor:pointer;font-weight:700;color:var(--cover);list-s
 
 <style>
 .deco{position:absolute;inset:0;pointer-events:none;z-index:2}
-.deco span{position:absolute;width:54px;height:54px;margin:-27px 0 0 -27px;display:block}
+.deco span{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;display:block}
 .deco span svg{width:100%;height:100%}
 .decorando .deco span{pointer-events:auto}
 .decorando .deco span{cursor:pointer;outline:2px dashed #ff6fa866;border-radius:50%}
@@ -607,9 +607,9 @@ const clampN=(v,a,b)=>Math.min(b,Math.max(a,+v||0));
 const decoHTML=d=>(Array.isArray(d)?d:[]).map((s,n)=>[s,n]).filter(([s])=>STK[s.k]&&!QKEYS.includes(s.q)).map(([s,n])=>`<span data-dn="${n}" style="left:${clampN(s.x,4,96)}%;top:${clampN(s.y,2,98)}%;transform:rotate(${clampN(s.r,-30,30)}deg)">${STK[s.k]}</span>`).join("");
 /* stickers anclados a una pregunta: posición en % de ese bloque, no se mueven aunque cambie el ancho */
 const inis=s=>String(s||"").trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
-const decoIn=(d,q,ini,mineB)=>(Array.isArray(d)?d:[]).map((s,n)=>[s,n]).filter(([s])=>STK[s.k]&&s.q===q).map(([s,n])=>`<span class="dk${mineB&&decorando&&selDn===n?" sel":""}" data-dn="${n}" style="left:${clampN(s.x,0,100)}%;top:${clampN(s.y,-60,160)}%;transform:rotate(${clampN(s.r,-180,180)}deg) scale(${clampN(s.z||1,.5,2.2)})">${STK[s.k]}${ini?`<b class="ini" style="transform:rotate(${-clampN(s.r,-180,180)}deg) scale(${1/clampN(s.z||1,.5,2.2)})">${esc(ini)}</b>`:""}${mineB&&decorando&&selDn===n?`<i class="rh" aria-label="Girar y cambiar tamaño"></i>`:""}</span>`).join("");
+const decoIn=(d,q,ini,mineB)=>(Array.isArray(d)?d:[]).map((s,n)=>[s,n]).filter(([s])=>STK[s.k]&&s.q===q).map(([s,n])=>`<span class="dk${mineB&&decorando&&selDn===n?" sel":""}" data-dn="${n}"${clampN(s.y,-60,160)>=80?" data-low":""} style="left:${clampN(s.x,0,100)}%;top:${clampN(s.y,-60,160)}%;transform:rotate(${clampN(s.r,-180,180)}deg) scale(${clampN(s.z||1,.5,2.2)})">${STK[s.k]}${ini?`<b class="ini" style="transform:rotate(${-clampN(s.r,-180,180)}deg) scale(${1/clampN(s.z||1,.5,2.2)})">${esc(ini)}</b>`:""}${mineB&&decorando&&selDn===n?`<i class="rh" aria-label="Girar y cambiar tamaño"></i>`:""}</span>`).join("");
 const iniLabel=(e,n)=>"#"+numOf(e);
-const trayHTML=()=>`<div class="tray" data-tray="1"><p><b>Toca un sticker y se pega en tu respuesta.</b> Después arrástralo a donde quieras; la bolita rosa lo gira y le cambia el tamaño.</p><p class="trayMsg" role="status"></p>${selDn!=null&&decoTmp[selDn]?`<div class="seltools"><button class="btn ghost" data-zminus="1" type="button" aria-label="Más chico">−</button><button class="btn ghost" data-zplus="1" type="button" aria-label="Más grande">+</button><button class="btn ghost" data-rot="-15" type="button" aria-label="Girar a la izquierda">↺</button><button class="btn ghost" data-rot="15" type="button" aria-label="Girar a la derecha">↻</button><button class="btn ghost" data-zdel="1" type="button">Quitar</button><button class="btn ghost" data-zok="1" type="button" aria-label="Deseleccionar">✓</button></div>`:""}<div class="stks">${Object.keys(STK).map(k=>`<button type="button" data-sel="${k}" aria-pressed="${selStk===k}" aria-label="Sticker ${k}">${STK[k]}</button>`).join("")}</div><button class="btn" data-decosave="1" type="button">Listo, guardar</button> <button class="btn ghost" data-decocancel="1" type="button">Cancelar</button></div>`;
+const trayHTML=()=>`<div class="tray" data-tray="1"><p><b>Toca un sticker y se pega abajo de tu respuesta.</b> Para moverlo, arrástralo. Para girarlo, agrandarlo o quitarlo, tócalo.</p><p class="trayMsg" role="status"></p>${selDn!=null&&decoTmp[selDn]?`<div class="seltools"><button class="btn ghost" data-zminus="1" type="button" aria-label="Más chico">−</button><button class="btn ghost" data-zplus="1" type="button" aria-label="Más grande">+</button><button class="btn ghost" data-rot="-15" type="button" aria-label="Girar a la izquierda">↺</button><button class="btn ghost" data-rot="15" type="button" aria-label="Girar a la derecha">↻</button><button class="btn ghost" data-zdel="1" type="button">Quitar</button><button class="btn ghost" data-zok="1" type="button" aria-label="Deseleccionar">✓</button></div>`:""}<div class="stks">${Object.keys(STK).map(k=>`<button type="button" data-sel="${k}" aria-pressed="false" aria-label="Sticker ${k}">${STK[k]}</button>`).join("")}</div><button class="btn" data-decosave="1" type="button">Listo, guardar</button> <button class="btn ghost" data-decocancel="1" type="button">Cancelar</button></div>`;
 let editQ=null,flow=false,flowAt=null;
 const QK=QS.slice(1).map(q=>q[0]);
 function questionPage([k,q,,bl],qi,pn){
@@ -672,14 +672,7 @@ pagesEl.addEventListener("click",async e=>{
  if(decorando&&placed){return}
  const b=e.target.closest("button");
  if(!b){
-  if(decorando&&page?.dataset.qpage&&!e.target.closest("[data-tray]")){
-   const mineBlk=page.querySelector('[data-q][data-mine]');if(!mineBlk){const tm=page.querySelector('.trayMsg');if(tm)tm.textContent='No contestaste esta pregunta, así que aquí no puedes pegar stickers.';return}
-   if(decoTmp.length>=20)return;
-   const blk=mineBlk;const box=blk.getBoundingClientRect();
-   const s={k:selStk,x:Math.max(0,Math.min(100,Math.round((e.clientX-box.left)/box.width*1000)/10)),y:Math.max(-60,Math.min(160,Math.round((e.clientY-box.top)/box.height*1000)/10)),r:Math.round(Math.random()*40-20)};
-   if(blk)s.q=blk.dataset.q;
-   decoTmp.push(s);
-   render()}
+  if(decorando&&page?.dataset.qpage&&!e.target.closest("[data-tray]")){if(selDn!=null){selDn=null;render()}return}
   return}
  if(b.dataset.go){go(+b.dataset.go);return}
  if(b.dataset.zplus||b.dataset.zminus){const s=decoTmp[selDn];if(s){s.z=Math.round(Math.max(.5,Math.min(2.2,(+s.z||1)+(b.dataset.zplus?.25:-.25)))*100)/100;render()}return}
@@ -707,7 +700,7 @@ pagesEl.addEventListener("click",async e=>{
  if(b.dataset.sel){selStk=b.dataset.sel;const pg=b.closest(".page");const mineBlk=pg&&pg.querySelector('[data-q][data-mine]');
   if(!mineBlk){const tm=pg&&pg.querySelector('.trayMsg');if(tm)tm.textContent='Esta pregunta todavía no la contestas: contéstala para pegarle stickers.';return}
   if(decoTmp.length>=20){const tm=pg.querySelector('.trayMsg');if(tm)tm.textContent='Ya llegaste al máximo de stickers.';return}
-  decoTmp.push({k:selStk,q:mineBlk.dataset.q,x:Math.round(55+Math.random()*30),y:Math.round(35+Math.random()*30),r:Math.round(Math.random()*40-20)});selDn=decoTmp.length-1;render();return}
+  const nMine=decoTmp.filter(d=>d.q===mineBlk.dataset.q).length;decoTmp.push({k:selStk,q:mineBlk.dataset.q,x:Math.max(8,92-nMine*14),y:96,r:Math.round(Math.random()*30-15)});selDn=decoTmp.length-1;render();return}
  if(b.dataset.deco){const m=entries.find(isMine);const src=m?m.deco:draft.deco;decoTmp=Array.isArray(src)?src.map(s=>({...s})):[];decorando=true;const fromQ=b.closest('.page')?.dataset.qpage;render();if(!fromQ)setTimeout(()=>go(P_Q1),60);return}
  if(b.dataset.decocancel){decorando=false;selDn=null;render();return}
  if(b.dataset.decosave){const m=entries.find(isMine);if(!m){draft.deco=decoTmp.map(s=>({...s}));saveDraft();decorando=false;selDn=null;render();return}b.textContent="Guardando…";
