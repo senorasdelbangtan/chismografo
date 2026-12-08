@@ -533,7 +533,7 @@ $("usePw").onclick=async()=>{const v=$("pwIn").value.trim();const pm=$("pwMsg");
 $("siteLink").href=SITE_URL;
 $("openBtn").onclick=()=>{if(!pwNow()){showPw();return}unlockAnim()};
 function unlockAnim(){const c=$("cover");if(c.classList.contains("keying"))return;c.classList.add("keying");$("coverPw").hidden=true;$("coverCode").hidden=true;
- const finish=()=>{c.classList.add("open");setTimeout(()=>{c.style.display="none";$("book").classList.add("on");render()},650)};
+ const finish=()=>{c.classList.add("open");setTimeout(()=>{c.style.display="none";$("book").classList.add("on");render();if(entries.find(isMine)&&!ls.get("chis-gracias",0))setTimeout(showThanks,500)},650)};
  if(matchMedia("(prefers-reduced-motion: reduce)").matches){c.classList.add("unlocking");finish();return}
  const k=$("key"),cr=c.getBoundingClientRect(),lr=c.querySelector(".lock").getBoundingClientRect(),br=$("openBtn").getBoundingClientRect();
  const W=84,H=34,ex=lr.left-cr.left+lr.width*.5-W+4,ey=lr.top-cr.top+lr.height*.7-H*.48,sx=br.left-cr.left+br.width/2-W/2,sy=br.top-cr.top-14;
@@ -789,10 +789,10 @@ function showThanks(){let t=document.getElementById("thanks");if(!t){t=document.
  const me=entries.find(isMine);const nm=String(draft.a?.apodo||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
  const code=mine?mine.id+"."+mine.key:"";
  t.innerHTML=`<div class="card"><span class="heart" aria-hidden="true">💜</span><h2 class="tt">¡Gracias${nm?", "+nm:""}!</h2>
-  <p>Tu chismógrafo ya está en la libreta${me&&me.num?` <b>(eres la #${me.num})</b>`:""}. Ahora a esperar el chisme de las demás Señoras ♡</p>
+  <p>Hoy nos dejaste un pedacito de ti, y lo vamos a cuidar con mucho amor. Qué bonito que abrieras tu corazón y nos dejaras conocerte un poquito más. Aquí siempre vas a tener un lugar entre las Señoras del Bangtan. Borahae 💜</p>${me&&me.num?`<p class="msg" style="margin-top:4px">Eres la hoja #${me.num} de la libreta.</p>`:""}
   <details class="codebox"><summary>Guarda tu código</summary><code id="thCode">${code}</code><button class="btn ghost sm1" id="thCopy" type="button">Copiar código</button><p class="msg">Con él editas tus respuestas desde otro celular.</p></details>
   <div class="save sm"><button class="btn" id="thClose" type="button">Cerrar la libreta ♡</button><button class="btn ghost" id="thStay" type="button">Ver la libreta</button></div></div>`;
- t.hidden=false;
+ t.hidden=false;ls.set("chis-gracias",1);
  $("thCopy").onclick=async()=>{const ok=await copyText(code);$("thCopy").textContent=ok?"¡Copiado! ♡":"Mantén presionado para copiar"};
  $("thStay").onclick=()=>{t.hidden=true};
  $("thClose").onclick=()=>{t.hidden=true;$("closeBtn").click()};
