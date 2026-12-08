@@ -34,6 +34,16 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#thanks{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:#2a1a4a66;animation:thIn .25s ease}
+#thanks[hidden]{display:none}
+#thanks .card{position:relative;width:min(100%,380px);background:var(--paper);border-radius:22px;padding:26px 22px 20px;text-align:center;box-shadow:0 18px 40px -12px #2a1a4a88;border:3px solid #fff;animation:thPop .35s cubic-bezier(.2,1.4,.4,1)}
+#thanks .tt{font-family:'Gochi Hand',Caveat,cursive;font-size:34px;line-height:1.05;color:var(--cover);margin:0 0 8px}
+#thanks .heart{font-size:34px;display:block;margin-bottom:4px}
+#thanks p{margin:0 0 10px;font-size:15px;line-height:1.45}
+#thanks .codebox{text-align:left;margin:14px 0 6px}
+#thanks .save{justify-content:center}
+@keyframes thIn{from{opacity:0}}@keyframes thPop{from{transform:scale(.85);opacity:0}}
 </style>
 </head>
 <body>
@@ -772,8 +782,21 @@ async function sendAll(btn){const miss=missing();const out=$("msg")||$("smsg");
  if(btn){btn.disabled=true;btn.textContent="Enviando…"}
  const m=entries.find(isMine);
  const r=await send({a:clean(draft.a),pen:draft.pen,stk:draft.stk,font:fontOf(draft),deco:m?(m.deco||[]):(draft.deco||[])});
- if(r.ok){draft.signed=true;saveDraft();await load();render();go(P_FIRMAS);setTimeout(()=>{const s=$("smsg");if(s)s.textContent=m?"Cambios guardados.":"¡Listo! Tu chismógrafo ya está en la libreta."},120)}
+ if(r.ok){draft.signed=true;saveDraft();await load();render();go(P_FIRMAS);if(m){setTimeout(()=>{const s=$("smsg");if(s)s.textContent="Cambios guardados."},120)}else showThanks()}
  else{if(btn){btn.disabled=false;btn.textContent="Intentar otra vez"}if(out)out.textContent="No se pudo enviar. Revisa tu internet; lo que escribiste no se borra."}}
+
+function showThanks(){let t=document.getElementById("thanks");if(!t){t=document.createElement("div");t.id="thanks";t.setAttribute("role","dialog");t.setAttribute("aria-modal","true");document.body.appendChild(t)}
+ const me=entries.find(isMine);const nm=String(draft.a?.apodo||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const code=mine?mine.id+"."+mine.key:"";
+ t.innerHTML=`<div class="card"><span class="heart" aria-hidden="true">💜</span><h2 class="tt">¡Gracias${nm?", "+nm:""}!</h2>
+  <p>Tu chismógrafo ya está en la libreta${me&&me.num?` <b>(eres la #${me.num})</b>`:""}. Ahora a esperar el chisme de las demás Señoras ♡</p>
+  <details class="codebox"><summary>Guarda tu código</summary><code id="thCode">${code}</code><button class="btn ghost sm1" id="thCopy" type="button">Copiar código</button><p class="msg">Con él editas tus respuestas desde otro celular.</p></details>
+  <div class="save sm"><button class="btn" id="thClose" type="button">Cerrar la libreta ♡</button><button class="btn ghost" id="thStay" type="button">Ver la libreta</button></div></div>`;
+ t.hidden=false;
+ $("thCopy").onclick=async()=>{const ok=await copyText(code);$("thCopy").textContent=ok?"¡Copiado! ♡":"Mantén presionado para copiar"};
+ $("thStay").onclick=()=>{t.hidden=true};
+ $("thClose").onclick=()=>{t.hidden=true;$("closeBtn").click()};
+ setTimeout(()=>$("thClose").focus(),60)}
 async function saveMine(){return sendAll($("saveBtn"))}
 (async()=>{
  await load();
