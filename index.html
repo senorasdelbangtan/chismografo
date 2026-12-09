@@ -487,7 +487,7 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){re
 /* contraseña: la revisa el servidor (Codigo.gs). En modo prueba es "sdb". */
 const DEMO_PW="sdb";
 /* ★ Link del Site de la comunidad (para el botón de regresar) */
-const SITE_URL="https://sites.google.com/view/senorasdelbangtan/juegos";
+const SITE_URL="/juegos/";
 const pwNow=()=>ls.get("chis-pw","");
 let entries=[];
 let mine=ls.get("chis-yo",null);
